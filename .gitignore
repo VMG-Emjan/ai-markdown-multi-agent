@@ -1,0 +1,28 @@
+# Gizli bilgiler
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+credentials*.json
+token*.json
+client_secret*.json
+
+# Agent çalışma verisi (kişisel/çıktı verisi depoya girmez)
+**/MEMORY.md
+**/outputs/
+**/data/
+**/imports/
+**/drafts/
+journal/entries/*
+!journal/entries/.gitkeep
+*.log
+
+# Python / editör
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
