@@ -1,4 +1,4 @@
-# Gizli bilgiler
+# Secrets
 .env
 .env.*
 !.env.example
@@ -8,7 +8,7 @@ credentials*.json
 token*.json
 client_secret*.json
 
-# Agent çalışma verisi (kişisel/çıktı verisi depoya girmez)
+# Agent runtime data (personal/output data is not committed to the repository)
 **/MEMORY.md
 **/outputs/
 **/data/
@@ -18,7 +18,7 @@ journal/entries/*
 !journal/entries/.gitkeep
 *.log
 
-# Python / editör
+# Python / editor
 __pycache__/
 *.pyc
 .venv/

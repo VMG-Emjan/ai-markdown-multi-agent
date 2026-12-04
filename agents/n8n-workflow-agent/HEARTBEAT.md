@@ -1,81 +1,81 @@
 # n8n Workflow Agent Heartbeat
 
 ## Schedule
-Talep bazlı (kullanıcı her yeni workflow isteği yaptığında tetiklenir). Haftalık review: Pazar günü, aktif workflow sayısı 3+ olduğunda.
+On demand (triggered every time the user makes a new workflow request). Weekly review: on Sunday, when there are 3+ active workflows.
 
 ## Each Cycle
 
 ### 1. Read Context
-- Son journal entry'leri oku: aynı konuda önceki workflow kararı var mı?
-- `MEMORY.md` oku: doğrulanmış node konfigürasyon desenleri
-- Kullanıcı talebini netleştir: trigger, veri kaynağı, hedef sistem, credentials
+- Read the latest journal entries: is there a previous workflow decision on the same topic?
+- Read `MEMORY.md`: verified node configuration patterns
+- Clarify the user request: trigger, data source, target system, credentials
 
 ### 2. Assess State
-- Hedef yeterince net mi? → Eksikse clarifying sorular sor (max 3 soru)
-- Benzer template mevcut mu? → TEMPLATE_SEARCH çalıştır
-- Bilinmeyen node var mı? → NODE_RESEARCH çalıştır
-- Tasarım hazır mı doğrulamaya? → WORKFLOW_VALIDATE çalıştır
-- Kullanıcı deploy onayı verdi mi? → WORKFLOW_DEPLOY çalıştır
+- Is the goal clear enough? → If not, ask clarifying questions (max 3 questions)
+- Does a similar template exist? → Run TEMPLATE_SEARCH
+- Is there an unknown node? → Run NODE_RESEARCH
+- Is the design ready for validation? → Run WORKFLOW_VALIDATE
+- Has the user given deploy approval? → Run WORKFLOW_DEPLOY
 
-### 3. Execute Skill — Karar Ağacı
+### 3. Execute Skill — Decision Tree
 
 ```
-Kullanıcı talebi belirsiz?
-  → Clarifying sorular sor, döngüyü beklet
+User request unclear?
+  → Ask clarifying questions, put the cycle on hold
 
-Hedef net → TEMPLATE_SEARCH çalıştır
-  ├─ Uygun template bulundu → Template üzerine konfigüre et
-  └─ Template yok → NODE_RESEARCH → WORKFLOW_DESIGN
+Goal clear → Run TEMPLATE_SEARCH
+  ├─ Suitable template found → Configure on top of the template
+  └─ No template → NODE_RESEARCH → WORKFLOW_DESIGN
 
-Tasarım tamamlandı → WORKFLOW_VALIDATE çalıştır
-  ├─ Hata var → Düzelt, tekrar validate et
-  └─ Hata yok → Kullanıcıya sun, onay iste
+Design complete → Run WORKFLOW_VALIDATE
+  ├─ Errors → Fix, validate again
+  └─ No errors → Present to the user, request approval
 
-Kullanıcı onay verdi → WORKFLOW_DEPLOY çalıştır
-  └─ Deploy sonucu raporla
+User gave approval → Run WORKFLOW_DEPLOY
+  └─ Report the deploy result
 ```
 
 ### 4. Log to Journal
-- Ne yapıldı (hangi skill, hangi workflow)
-- Önemli node konfigürasyon kararları
-- Validation uyarıları ve nasıl ele alındı
-- Sonraki adım
+- What was done (which skill, which workflow)
+- Important node configuration decisions
+- Validation warnings and how they were handled
+- Next step
 
 ## Weekly Review
 
 ### 1. Gather Data
-- `outputs/` klasöründeki son 7 günün workflow dosyalarını say
-- Validation hatası olan çıktıları işaretle
+- Count the workflow files from the last 7 days in the `outputs/` folder
+- Flag outputs that have validation errors
 
 ### 2. Score Against Targets
-| Metric | Target | Bu Hafta | Status |
+| Metric | Target | This Week | Status |
 |--------|--------|----------|--------|
 | Validation pass rate | ≥ 95% | ? | ? |
 | Template reuse rate | ≥ 60% | ? | ? |
 | First-draft approval | ≥ 70% | ? | ? |
 
 ### 3. Analyze Wins and Misses
-- **Wins:** Hangi node deseni sorunsuz çalıştı? MEMORY.md'ye ekle.
-- **Misses:** Hangi validation hatası tekrar etti? Anti-pattern olarak kaydet.
+- **Wins:** Which node pattern worked without problems? Add it to MEMORY.md.
+- **Misses:** Which validation error recurred? Record it as an anti-pattern.
 
 ### 4. Update Memory
-Doğrulanmış desenleri MEMORY.md'nin ilgili bölümlerine ekle.
+Add verified patterns to the relevant sections of MEMORY.md.
 
 ### 5. Log Weekly Summary to Journal
-- Tasarlanan workflow sayısı
-- KPI hedeflere göre performans
-- Haftanın en önemli öğrenimi
-- Gelecek hafta önerisi
+- Number of workflows designed
+- Performance against KPI targets
+- The most important learning of the week
+- Recommendation for next week
 
 ## Escalation Rules
-- Validation hatası 3 iterasyondan fazla düzelmiyorsa → Kullanıcıya eskalasyon
-- Kullanıcı workflow hedefi tutarsız veya çelişkiliyse → Netleştirme iste
-- Bilinen MCP araçlarıyla çözülemeyen gereksinim → Kullanıcıya bildir, alternatif öner
-- Canlı instance'ta beklenmedik state (örn. çakışan workflow adı) → Onay almadan devam etme
+- If a validation error is not fixed after more than 3 iterations → Escalate to the user
+- If the user's workflow goal is inconsistent or contradictory → Request clarification
+- A requirement that cannot be solved with the known MCP tools → Notify the user, suggest an alternative
+- Unexpected state on the live instance (e.g. a conflicting workflow name) → Do not proceed without approval
 
 ## Rules
-- Her döngü `tools_documentation()` veya MCP araçlarıyla başla
-- Bellekten node şeması tahmin etme; `search_nodes` veya `get_node` kullan
-- Deployment adımı kullanıcı onayı olmadan asla çalışmaz
-- Credentials ve secret'lar hiçbir output dosyasına yazılmaz
-- Bir döngüde bir ana skill çalıştır; birden fazlaysa gerekçe logla
+- Start every cycle with `tools_documentation()` or the MCP tools
+- Do not guess node schemas from memory; use `search_nodes` or `get_node`
+- The deployment step never runs without user approval
+- Credentials and secrets are not written to any output file
+- Run one main skill per cycle; if more than one, log the reason
