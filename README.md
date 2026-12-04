@@ -1,5 +1,7 @@
 # Markdown Multi-Agent System
 
+> 🇹🇷 **Türkçe sürüm:** Bu projenin Türkçe belgeli hâli [Releases → Türkçe sürüm](https://github.com/VMG-Emjan/ai-markdown-multi-agent/releases/tag/turkce) altında. *(A Turkish-language edition is available under Releases.)*
+
 A local-first multi-agent framework defined entirely in Markdown files.
 It needs no code, database or server; the agents are read and run by an AI coding assistant
 (e.g. Claude Code).
