@@ -1,75 +1,75 @@
-# Markdown Multi-Agent Sistemi
+# Markdown Multi-Agent System
 
-Yalnızca markdown dosyalarıyla tanımlanan, local-first bir multi-agent çerçevesi.
-Kod, veritabanı veya sunucu gerektirmez; agent'lar bir AI kodlama asistanı (ör. Claude Code)
-tarafından okunup çalıştırılır.
+A local-first multi-agent framework defined entirely in Markdown files.
+It needs no code, database or server; the agents are read and run by an AI coding assistant
+(e.g. Claude Code).
 
-## Ne Yapar?
+## What Does It Do?
 
-Her agent tek bir işe odaklanır, ölçülebilir KPI'ları vardır ve zamanlanmış döngülerde
-(heartbeat) çalışır. Agent'lar birbirleriyle doğrudan konuşmaz; ortak hafıza olan
-`journal/` klasörüne yazar ve oradan okur.
+Each agent focuses on a single job, has measurable KPIs and runs in scheduled cycles
+(heartbeat). Agents do not talk to each other directly; they write to and read from the
+`journal/` folder, which serves as shared memory.
 
 ```
-İnsan --> Orchestrator --> Agent'lar --> Çıktılar
+Human --> Orchestrator --> Agents --> Outputs
                               |
                               v
-                     Journal (ortak hafıza)
+                     Journal (shared memory)
 ```
 
-Her döngü dört adımdan oluşur: **bağlamı oku → durumu değerlendir → skill çalıştır → journal'a yaz.**
+Each cycle has four steps: **read context → assess the situation → run a skill → write to the journal.**
 
-Mimarinin dört sütunu:
+The four pillars of the architecture:
 
-1. **Belirli hedefler** — her agent'ın en az 2 ölçülebilir KPI'ı vardır.
-2. **Odaklı skill'ler** — her skill bir hedefe hizmet eder; hizmet etmeyen silinir.
-3. **Heartbeat** — tanımlı, öngörülebilir çalışma döngüsü.
-4. **Ortak hafıza** — `journal/` üzerinden agent'lar arası bilgi akışı.
+1. **Specific goals** — every agent has at least 2 measurable KPIs.
+2. **Focused skills** — every skill serves a goal; a skill that does not is deleted.
+3. **Heartbeat** — a defined, predictable work cycle.
+4. **Shared memory** — information flows between agents through `journal/`.
 
-## Klasör Yapısı
+## Folder Structure
 
 ```
 .
 ├── README.md
-├── CONVENTIONS.md             İsimlendirme ve yapı kuralları
-├── AGENT_REGISTRY.md          Tüm agent'ların listesi
-├── NEW_AGENT_BOOTSTRAP.md     Yeni agent oluşturma rehberi
-├── AGENT_CREATION_CHECKLIST.md Aktivasyon öncesi kontrol listesi
+├── CONVENTIONS.md             Naming and structure rules
+├── AGENT_REGISTRY.md          List of all agents
+├── NEW_AGENT_BOOTSTRAP.md     Guide to creating a new agent
+├── AGENT_CREATION_CHECKLIST.md Pre-activation checklist
 │
 ├── agents/
-│   ├── standard-agent/        Boş şablon (AGENT, HEARTBEAT, RULES, skills/)
-│   ├── n8n-workflow-agent/    Örnek: n8n workflow tasarım/doğrulama
-│   ├── make-workflow-agent/   Örnek: Make.com senaryo tasarımı (onay kapılı)
-│   ├── site-analitik-agent/   Örnek: kurgusal bir sitenin davranış analizi
-│   ├── veri-analizi-agent/    Örnek: şirket listesi zenginleştirme
-│   └── rag-eval-agent/        Örnek: RAG değerlendirme agent tanımı (draft)
+│   ├── standard-agent/        Blank template (AGENT, HEARTBEAT, RULES, skills/)
+│   ├── n8n-workflow-agent/    Example: n8n workflow design/validation
+│   ├── make-workflow-agent/   Example: Make.com scenario design (approval-gated)
+│   ├── site-analitik-agent/   Example: behavior analysis of a fictional website
+│   ├── veri-analizi-agent/    Example: company list enrichment
+│   └── rag-eval-agent/        Example: RAG evaluation agent definition (draft)
 │
-├── examples/podcast-agent/    Uçtan uca doldurulmuş örnek agent
-├── knowledge/                 Statik referans (marka, strateji, hedef kitle) — boş şablon
-├── journal/entries/           Yaşayan hafıza (YYYY-MM-DD_HHMM.md) — boş
-├── orchestrator/              Koordinasyon katmanı
-└── templates/                 Journal, görev ve haftalık review şablonları
+├── examples/podcast-agent/    Fully filled-in end-to-end example agent
+├── knowledge/                 Static reference (brand, strategy, target audience) — blank template
+├── journal/entries/           Living memory (YYYY-MM-DD_HHMM.md) — empty
+├── orchestrator/              Coordination layer
+└── templates/                 Journal, task and weekly review templates
 ```
 
-Agent klasörlerinde çalışma sırasında oluşan `MEMORY.md`, `outputs/` ve `data/imports/`
-depoya dahil edilmez (`.gitignore`).
+The `MEMORY.md`, `outputs/` and `data/imports/` files created in agent folders at runtime
+are not included in the repository (`.gitignore`).
 
-## Yeni Agent Nasıl Eklenir?
+## How to Add a New Agent
 
-1. Şablonu kopyala: `cp -r agents/standard-agent agents/<agent-adi>`
-   (küçük harf, tire ile ayrılmış isim).
-2. `AGENT.md`: tek cümlelik misyon, 2–4 KPI (baseline + hedef), non-goal'lar, girdi/çıktı sözleşmesi.
-3. `skills/`: her hedef için bir skill dosyası (`skills/_SKILL_TEMPLATE.md`'den kopyala).
-4. `HEARTBEAT.md`: çalışma sıklığı, döngü adımları, hangi skill'in ne zaman çalışacağı, eskalasyon kuralları.
-5. `RULES.md`: neyi yapabilir / yapamaz, insana ve orchestrator'a devir kuralları.
-6. `AGENT_REGISTRY.md`'ye bir satır ekle.
-7. `AGENT_CREATION_CHECKLIST.md` ile kontrol et, ilk döngüyü elle tetikle.
+1. Copy the template: `cp -r agents/standard-agent agents/<agent-adi>`
+   (lowercase, hyphen-separated name).
+2. `AGENT.md`: one-sentence mission, 2–4 KPIs (baseline + target), non-goals, input/output contract.
+3. `skills/`: one skill file per goal (copy from `skills/_SKILL_TEMPLATE.md`).
+4. `HEARTBEAT.md`: run frequency, cycle steps, which skill runs when, escalation rules.
+5. `RULES.md`: what it can / cannot do, hand-off rules to humans and the orchestrator.
+6. Add a row to `AGENT_REGISTRY.md`.
+7. Check with `AGENT_CREATION_CHECKLIST.md` and trigger the first cycle manually.
 
-Ayrıntılar için `NEW_AGENT_BOOTSTRAP.md` dosyasına bak.
+See `NEW_AGENT_BOOTSTRAP.md` for details.
 
-## Güvenlik Notları
+## Security Notes
 
-- Agent'lar dışarıya (e-posta, yayın, deploy) yalnızca açık insan onayıyla iş yapar.
-- API anahtarı, token veya parola hiçbir markdown dosyasına yazılmaz; gerekiyorsa
-  `.env.example` dosyasını `.env` olarak kopyalayıp yerel olarak doldur.
-- Agent'lar `knowledge/` dosyalarını doğrudan değiştirmez; önerilerini journal'a yazar.
+- Agents take outward-facing actions (email, publishing, deploy) only with explicit human approval.
+- API keys, tokens or passwords are never written to any Markdown file; if needed,
+  copy `.env.example` to `.env` and fill it in locally.
+- Agents do not modify `knowledge/` files directly; they write their suggestions to the journal.
