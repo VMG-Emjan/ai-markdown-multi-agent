@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="Segoe UI,Arial">
+<rect width="800" height="420" rx="16" fill="#0d1b2a"/>
+<text x="30" y="45" fill="#f4c430" font-size="20" font-weight="600">Shared memory through journal/</text>
+<rect x="30" y="70" width="360" height="320" rx="10" fill="#1b263b"/><rect x="410" y="70" width="360" height="320" rx="10" fill="#1b263b"/>
+<text x="50" y="105" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">journal/entries/</text>
+<text x="50" y="131" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">└ 2026-12-07_0930.md</text>
+<text x="50" y="157" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve"></text>
+<text x="50" y="183" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">**Source:** n8n-workflow-agent</text>
+<text x="50" y="209" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">**Tags:** decision</text>
+<text x="50" y="235" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">## What Happened</text>
+<text x="50" y="261" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">## Why It Matters</text>
+<text x="50" y="287" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">## Action Items</text>
+<text x="430" y="105" fill="#4493f8" font-size="14">Agents never call each other</text>
+<text x="430" y="131" fill="#cfe1f5" font-size="14">One agent writes an entry</text>
+<text x="430" y="157" fill="#cfe1f5" font-size="14">from templates/JOURNAL_ENTRY.md;</text>
+<text x="430" y="183" fill="#cfe1f5" font-size="14">every agent reads journal/</text>
+<text x="430" y="209" fill="#cfe1f5" font-size="14">at the start of its cycle.</text>
+<text x="430" y="235" fill="#cfe1f5" font-size="14"></text>
+<text x="430" y="261" fill="#cfe1f5" font-size="14">Suggestions for knowledge/</text>
+<text x="430" y="287" fill="#cfe1f5" font-size="14">go to the journal, not the file.</text>
+</svg>

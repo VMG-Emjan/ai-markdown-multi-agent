@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420" font-family="Segoe UI,Arial">
+<rect width="800" height="420" rx="16" fill="#0d1b2a"/>
+<text x="30" y="45" fill="#f4c430" font-size="20" font-weight="600">A finished agent: podcast-agent</text>
+<rect x="30" y="70" width="360" height="320" rx="10" fill="#1b263b"/><rect x="410" y="70" width="360" height="320" rx="10" fill="#1b263b"/>
+<text x="50" y="105" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">examples/podcast-agent/</text>
+<text x="50" y="131" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">├ AGENT.md      mission + 4 KPIs</text>
+<text x="50" y="157" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">├ HEARTBEAT.md  cycle schedule</text>
+<text x="50" y="183" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">├ RULES.md      boundaries</text>
+<text x="50" y="209" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">└ skills/</text>
+<text x="50" y="235" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">   ├ RESEARCH.md</text>
+<text x="50" y="261" fill="#cfe1f5" font-size="14" font-family="Consolas,monospace" xml:space="preserve">   └ EPISODE_PLANNING.md</text>
+<text x="430" y="105" fill="#4493f8" font-size="14">Every goal is measurable</text>
+<text x="430" y="131" fill="#cfe1f5" font-size="14">Downloads   500  -&gt; &gt;2,000</text>
+<text x="430" y="157" fill="#cfe1f5" font-size="14">Completion  45%  -&gt; &gt;65%</text>
+<text x="430" y="183" fill="#cfe1f5" font-size="14">Guests      30%  -&gt; &gt;50%</text>
+<text x="430" y="209" fill="#cfe1f5" font-size="14">CTA clicks  1.5% -&gt; &gt;4%</text>
+<text x="430" y="235" fill="#cfe1f5" font-size="14"></text>
+<text x="430" y="261" fill="#cfe1f5" font-size="14">Each skill names the goal</text>
+<text x="430" y="287" fill="#cfe1f5" font-size="14">it serves; non-goals are listed.</text>
+</svg>
